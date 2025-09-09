@@ -3,88 +3,344 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Budget Buddy</title>
+  <title>Budget Buddy - Smart Financial Planning</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
   <style>
     :root {
       --money-green: #4caf50;
       --dark-green: #2e7d32;
-      --soft-gray: #f9f9f9;
-      --text-dark: #333;
+      --light-green: #81c784;
+      --accent-blue: #2196f3;
+      --soft-gray: #f5f7fa;
+      --text-dark: #2c3e50;
+      --text-light: #7f8c8d;
+      --white: #ffffff;
+      --shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      --gradient: linear-gradient(135deg, var(--money-green), var(--light-green));
+    }
+
+    * {
+      box-sizing: border-box;
     }
 
     body {
       margin: 0;
-      font-family: Arial, sans-serif;
-      background-color: var(--soft-gray);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--soft-gray);
       color: var(--text-dark);
+      line-height: 1.6;
     }
 
-    header {
-      background-color: var(--money-green);
-      padding: 1.5rem;
-      text-align: center;
-      color: white;
-      font-size: 2rem;
+    .nav {
+      background: var(--white);
+      padding: 1rem 2rem;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
       font-weight: bold;
+      color: var(--money-green);
     }
 
-    main {
-      max-width: 800px;
-      margin: 2rem auto;
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--money-green);
+    }
+
+    .hero {
+      background: var(--gradient);
+      color: white;
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    .hero-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin: 0 0 1rem 0;
+      font-weight: 700;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+      opacity: 0.95;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: var(--white);
+      color: var(--money-green);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+    }
+
+    .btn-secondary:hover {
       background: white;
+      color: var(--money-green);
+    }
+
+    .features {
+      padding: 4rem 2rem;
+      background: var(--white);
+    }
+
+    .features-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .features h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      color: var(--text-dark);
+      margin-bottom: 3rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .feature-card {
+      background: var(--soft-gray);
       padding: 2rem;
-      border-radius: 12px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      border-radius: 15px;
+      text-align: center;
+      transition: transform 0.3s ease;
     }
 
-    h2 {
-      color: var(--dark-green);
-      margin-top: 2rem;
+    .feature-card:hover {
+      transform: translateY(-5px);
     }
 
-    ul {
-      padding-left: 1.2rem;
+    .feature-icon {
+      font-size: 3rem;
+      color: var(--money-green);
+      margin-bottom: 1rem;
+    }
+
+    .feature-card h3 {
+      color: var(--text-dark);
+      margin-bottom: 1rem;
+    }
+
+    .feature-card p {
+      color: var(--text-light);
+    }
+
+    .stats {
+      padding: 3rem 2rem;
+      background: var(--gradient);
+      color: white;
+      text-align: center;
+    }
+
+    .stats-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+    }
+
+    .stat-item h3 {
+      font-size: 2.5rem;
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .stat-item p {
+      margin: 0.5rem 0 0 0;
+      opacity: 0.9;
     }
 
     .footer {
+      background: var(--text-dark);
+      color: white;
       text-align: center;
-      padding: 1rem;
-      margin-top: 2rem;
-      font-size: 0.9rem;
-      color: gray;
+      padding: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+      
+      .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .nav-links {
+        display: none;
+      }
     }
   </style>
 </head>
 <body>
+  <nav class="nav">
+    <div class="nav-container">
+      <div class="logo">
+        <i class="fas fa-piggy-bank"></i> Budget Buddy
+      </div>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/budget">Create Budget</a></li>
+        <li><a href="/dashboard">Dashboard</a></li>
+      </ul>
+    </div>
+  </nav>
 
-  <header>
-    Budget Buddy
-  </header>
+  <section class="hero">
+    <div class="hero-container">
+      <h1><i class="fas fa-chart-line"></i> Take Control of Your Finances</h1>
+      <p>Budget Buddy is your smart financial companion, designed for students and young adults who want to build healthy money habits and achieve their financial goals.</p>
+      <div class="cta-buttons">
+        <a href="/budget" class="btn btn-primary">
+          <i class="fas fa-rocket"></i> Get Started Free
+        </a>
+        <a href="/dashboard" class="btn btn-secondary">
+          <i class="fas fa-chart-pie"></i> View Dashboard
+        </a>
+      </div>
+    </div>
+  </section>
 
-  <main>
-    <h1>Welcome to Budget Buddy!</h1>
-    <p><strong>Budget Buddy</strong> is your all-in-one financial planning tool, built especially for students and young adults. Create a personalized, goal-oriented budget that follows smart principles like the 50/30/20 rule—right from your phone or desktop.</p>
+  <section class="features">
+    <div class="features-container">
+      <h2>Everything You Need to Budget Smart</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-calculator"></i>
+          </div>
+          <h3>50/30/20 Rule</h3>
+          <p>Follow proven budgeting principles with automatic allocation suggestions for needs, wants, and savings.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-brain"></i>
+          </div>
+          <h3>AI-Powered Insights</h3>
+          <p>Get personalized recommendations and smart suggestions to optimize your spending and savings.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-target"></i>
+          </div>
+          <h3>Goal Tracking</h3>
+          <p>Set and track your financial goals with visual progress indicators and milestone celebrations.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-mobile-alt"></i>
+          </div>
+          <h3>Mobile Friendly</h3>
+          <p>Access your budget anywhere, anytime with our responsive design that works on all devices.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h3>Secure & Private</h3>
+          <p>Your financial data is protected with industry-standard security and never shared with third parties.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-chart-bar"></i>
+          </div>
+          <h3>Visual Reports</h3>
+          <p>Understand your spending patterns with beautiful charts and exportable PDF reports.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <h2>Key Features</h2>
-    <ul>
-      <li>Income Setup & Real-Time Budget Tracking</li>
-      <li>Smart Category Allocation (Needs/Wants/Savings)</li>
-      <li>Goal-Based Savings Planning</li>
-      <li>AI-Powered Budget Suggestions</li>
-      <li>Chat-Based Budget Builder</li>
-      <li>Debt Repayment Planner</li>
-      <li>Predictive Expense Modeling</li>
-      <li>Reports & PDF Export</li>
-      <li>Cross-Platform Login Support</li>
-    </ul>
+  <section class="stats">
+    <div class="stats-container">
+      <div class="stat-item">
+        <h3>50/30/20</h3>
+        <p>Proven Budget Rule</p>
+      </div>
+      <div class="stat-item">
+        <h3>100%</h3>
+        <p>Free to Use</p>
+      </div>
+      <div class="stat-item">
+        <h3>24/7</h3>
+        <p>Available Access</p>
+      </div>
+      <div class="stat-item">
+        <h3>AI</h3>
+        <p>Smart Suggestions</p>
+      </div>
+    </div>
+  </section>
 
-    <p>Click "Next" to begin building your budget!</p>
-    <button onclick="location.href='budget.html'" style="padding: 0.75rem 1.5rem; background-color: var(--money-green); border: none; color: white; font-size: 1rem; border-radius: 8px; cursor: pointer;">Get Started</button>
-  </main>
-
-  <div class="footer">
-    &copy; 2025 Budget Buddy. Built with ❤️ and Python.
-  </div>
-
+  <footer class="footer">
+    <p>&copy; 2025 Budget Buddy. Built with <i class="fas fa-heart" style="color: #e74c3c;"></i> and Python. Start your financial journey today!</p>
+  </footer>
 </body>
 </html>
