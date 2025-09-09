@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Budget Dashboard | Budget Buddy</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <header>
+    Budget Dashboard
+  </header>
+
+  <main>
+    <h1>Saved Budgets</h1>
+    <div id="budgetList">
+      <p>Loading your saved budgets...</p>
+    </div>
+  </main>
+
+  <div class="footer">
+    &copy; 2025 Budget Buddy. Track smarter.
+  </div>
+
+  <script>
+    async function loadBudgets() {
+      const res = await fetch('/api/budgets');
+      const budgetList = document.getElementById('budgetList');
+
+      if (!res.ok) {
+        budgetList.innerHTML = "<p style='color:red;'>Failed to load budgets.</p>";
+        return;
+      }
+
+      const data = await res.json();
+      if (!data.length) {
+        budgetList.innerHTML = "<p>No budgets saved yet.</p>";
+        return;
+      }
+
+      budgetList.innerHTML = data.map((b, i) => `
+        <div style="background:#e8f5e9; border-radius:12px; padding:1rem; margin-bottom:1rem;">
+          <h3>💼 Budget #${i + 1}</h3>
+          <p><strong>Income:</strong> $${b.income}</p>
+          <ul>
+            <li>Needs: $${b.allocation.needs}</li>
+            <li>Wants: $${b.allocation.wants}</li>
+            <li>Savings: $${b.allocation.savings}</li>
+          </ul>
+          ${b.goals ? `<p><strong>Goal:</strong> ${b.goals}</p>` : ''}
+        </div>
+      `).join('');
+    }
+
+    loadBudgets();
+  </script>
+
+  <p>Want to review your past budgets?</p>
+  <a href="/dashboard"><button style="background-color: #388e3c;">View Dashboard</button></a>
+
+
+</body>
+</html>

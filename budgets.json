@@ -1,0 +1,44 @@
+[
+  {
+    "income": 2000,
+    "allocation": {
+      "needs": 1100,
+      "wants": 600,
+      "savings": 300
+    },
+    "goals": "Save $1,200 for a new laptop by December",
+    "suggestions": [
+      "Your spending on needs ($1100) exceeds the recommended 50% ($1000.00). Consider reducing fixed expenses.",
+      "Great control on discretionary spending!",
+      "Solid savings plan! You're meeting or exceeding the 20% rule."
+    ]
+  },
+  {
+    "income": 1500,
+    "allocation": {
+      "needs": 700,
+      "wants": 500,
+      "savings": 300
+    },
+    "goals": "Emergency fund of $5000 in 2 years",
+    "suggestions": [
+      "Your needs spending is within a healthy range.",
+      "Your wants ($500) are over the recommended 30% ($450.00). Try cutting back on non-essentials.",
+      "Solid savings plan! You're meeting or exceeding the 20% rule."
+    ]
+  },
+  {
+    "income": 2500,
+    "allocation": {
+      "needs": 1200,
+      "wants": 1000,
+      "savings": 300
+    },
+    "goals": "",
+    "suggestions": [
+      "Your spending on needs ($1200) exceeds the recommended 50% ($1250.00). Consider reducing fixed expenses.",
+      "Your wants ($1000) are over the recommended 30% ($750.00). Try cutting back on non-essentials.",
+      "You're saving less than 20% of your income. Consider increasing your savings to at least $500.00."
+    ]
+  }
+]

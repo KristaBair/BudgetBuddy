@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Budget Buddy</title>
+  <style>
+    :root {
+      --money-green: #4caf50;
+      --dark-green: #2e7d32;
+      --soft-gray: #f9f9f9;
+      --text-dark: #333;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: var(--soft-gray);
+      color: var(--text-dark);
+    }
+
+    header {
+      background-color: var(--money-green);
+      padding: 1.5rem;
+      text-align: center;
+      color: white;
+      font-size: 2rem;
+      font-weight: bold;
+    }
+
+    main {
+      max-width: 800px;
+      margin: 2rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      color: var(--dark-green);
+      margin-top: 2rem;
+    }
+
+    ul {
+      padding-left: 1.2rem;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+      font-size: 0.9rem;
+      color: gray;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    Budget Buddy
+  </header>
+
+  <main>
+    <h1>Welcome to Budget Buddy!</h1>
+    <p><strong>Budget Buddy</strong> is your all-in-one financial planning tool, built especially for students and young adults. Create a personalized, goal-oriented budget that follows smart principles like the 50/30/20 rule—right from your phone or desktop.</p>
+
+    <h2>Key Features</h2>
+    <ul>
+      <li>Income Setup & Real-Time Budget Tracking</li>
+      <li>Smart Category Allocation (Needs/Wants/Savings)</li>
+      <li>Goal-Based Savings Planning</li>
+      <li>AI-Powered Budget Suggestions</li>
+      <li>Chat-Based Budget Builder</li>
+      <li>Debt Repayment Planner</li>
+      <li>Predictive Expense Modeling</li>
+      <li>Reports & PDF Export</li>
+      <li>Cross-Platform Login Support</li>
+    </ul>
+
+    <p>Click "Next" to begin building your budget!</p>
+    <button onclick="location.href='budget.html'" style="padding: 0.75rem 1.5rem; background-color: var(--money-green); border: none; color: white; font-size: 1rem; border-radius: 8px; cursor: pointer;">Get Started</button>
+  </main>
+
+  <div class="footer">
+    &copy; 2025 Budget Buddy. Built with ❤️ and Python.
+  </div>
+
+</body>
+</html>
