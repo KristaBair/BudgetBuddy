@@ -157,37 +157,84 @@
       margin-bottom: 3rem;
     }
 
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 2rem;
+    .quick-example {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 1rem;
+      border-radius: 10px;
+      margin: 1.5rem 0;
+      font-size: 1.1rem;
     }
 
-    .feature-card {
+    .rule-explanation {
       background: var(--soft-gray);
       padding: 2rem;
       border-radius: 15px;
+      margin-bottom: 2rem;
+    }
+
+    .rule-breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .rule-item {
       text-align: center;
-      transition: transform 0.3s ease;
+      padding: 1.5rem;
+      background: white;
+      border-radius: 10px;
+      border-left: 4px solid var(--money-green);
     }
 
-    .feature-card:hover {
-      transform: translateY(-5px);
-    }
-
-    .feature-icon {
-      font-size: 3rem;
+    .percentage {
+      font-size: 2rem;
+      font-weight: bold;
       color: var(--money-green);
-      margin-bottom: 1rem;
     }
 
-    .feature-card h3 {
+    .category {
+      font-size: 1.2rem;
+      font-weight: 600;
       color: var(--text-dark);
-      margin-bottom: 1rem;
+      margin: 0.5rem 0;
     }
 
-    .feature-card p {
+    .examples {
       color: var(--text-light);
+      font-size: 0.9rem;
+    }
+
+    .features-simple {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .feature-simple {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 10px;
+      border-left: 4px solid var(--accent-blue);
+    }
+
+    .quick-start {
+      text-align: center;
+    }
+
+    .examples-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .example {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
     }
 
     .stats {
@@ -255,14 +302,17 @@
 
   <section class="hero">
     <div class="hero-container">
-      <h1><i class="fas fa-chart-line"></i> Take Control of Your Finances</h1>
-      <p>Budget Buddy is your smart financial companion, designed for students and young adults who want to build healthy money habits and achieve their financial goals.</p>
+      <h1><i class="fas fa-calculator"></i> Budget Calculator</h1>
+      <p>Create a simple budget using the 50/30/20 rule. Enter your monthly income and get instant spending recommendations.</p>
+      <div class="quick-example">
+        <p><strong>Example:</strong> $3,000/month income → $1,500 needs, $900 wants, $600 savings</p>
+      </div>
       <div class="cta-buttons">
         <a href="/budget" class="btn btn-primary">
-          <i class="fas fa-rocket"></i> Get Started Free
+          <i class="fas fa-plus"></i> Create Budget
         </a>
         <a href="/dashboard" class="btn btn-secondary">
-          <i class="fas fa-chart-pie"></i> View Dashboard
+          <i class="fas fa-list"></i> View Saved Budgets
         </a>
       </div>
     </div>
@@ -270,49 +320,41 @@
 
   <section class="features">
     <div class="features-container">
-      <h2>Everything You Need to Budget Smart</h2>
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon">
-            <i class="fas fa-calculator"></i>
+      <h2>How It Works</h2>
+      
+      <div class="rule-explanation">
+        <h3>The 50/30/20 Budgeting Rule</h3>
+        <div class="rule-breakdown">
+          <div class="rule-item">
+            <div class="percentage">50%</div>
+            <div class="category">Needs</div>
+            <div class="examples">Rent, groceries, utilities, minimum debt payments</div>
           </div>
-          <h3>50/30/20 Rule</h3>
-          <p>Follow proven budgeting principles with automatic allocation suggestions for needs, wants, and savings.</p>
+          <div class="rule-item">
+            <div class="percentage">30%</div>
+            <div class="category">Wants</div>
+            <div class="examples">Dining out, entertainment, hobbies, shopping</div>
+          </div>
+          <div class="rule-item">
+            <div class="percentage">20%</div>
+            <div class="category">Savings</div>
+            <div class="examples">Emergency fund, retirement, extra debt payments</div>
+          </div>
         </div>
-        <div class="feature-card">
-          <div class="feature-icon">
-            <i class="fas fa-brain"></i>
-          </div>
-          <h3>AI-Powered Insights</h3>
-          <p>Get personalized recommendations and smart suggestions to optimize your spending and savings.</p>
+      </div>
+
+      <div class="features-simple">
+        <div class="feature-simple">
+          <strong>1. Enter your monthly income</strong> - Your take-home pay after taxes
         </div>
-        <div class="feature-card">
-          <div class="feature-icon">
-            <i class="fas fa-target"></i>
-          </div>
-          <h3>Goal Tracking</h3>
-          <p>Set and track your financial goals with visual progress indicators and milestone celebrations.</p>
+        <div class="feature-simple">
+          <strong>2. Input your current spending</strong> - What you actually spend in each category
         </div>
-        <div class="feature-card">
-          <div class="feature-icon">
-            <i class="fas fa-mobile-alt"></i>
-          </div>
-          <h3>Mobile Friendly</h3>
-          <p>Access your budget anywhere, anytime with our responsive design that works on all devices.</p>
+        <div class="feature-simple">
+          <strong>3. Get recommendations</strong> - See if you're on track or need adjustments
         </div>
-        <div class="feature-card">
-          <div class="feature-icon">
-            <i class="fas fa-shield-alt"></i>
-          </div>
-          <h3>Secure & Private</h3>
-          <p>Your financial data is protected with industry-standard security and never shared with third parties.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">
-            <i class="fas fa-chart-bar"></i>
-          </div>
-          <h3>Visual Reports</h3>
-          <p>Understand your spending patterns with beautiful charts and exportable PDF reports.</p>
+        <div class="feature-simple">
+          <strong>4. Save your budget</strong> - Keep multiple budget plans for comparison
         </div>
       </div>
     </div>
@@ -320,21 +362,22 @@
 
   <section class="stats">
     <div class="stats-container">
-      <div class="stat-item">
-        <h3>50/30/20</h3>
-        <p>Proven Budget Rule</p>
-      </div>
-      <div class="stat-item">
-        <h3>100%</h3>
-        <p>Free to Use</p>
-      </div>
-      <div class="stat-item">
-        <h3>24/7</h3>
-        <p>Available Access</p>
-      </div>
-      <div class="stat-item">
-        <h3>AI</h3>
-        <p>Smart Suggestions</p>
+      <div class="quick-start">
+        <h3>Quick Start Examples</h3>
+        <div class="examples-grid">
+          <div class="example">
+            <strong>$2,000/month</strong><br>
+            $1,000 needs | $600 wants | $400 savings
+          </div>
+          <div class="example">
+            <strong>$4,000/month</strong><br>
+            $2,000 needs | $1,200 wants | $800 savings
+          </div>
+          <div class="example">
+            <strong>$6,000/month</strong><br>
+            $3,000 needs | $1,800 wants | $1,200 savings
+          </div>
+        </div>
       </div>
     </div>
   </section>

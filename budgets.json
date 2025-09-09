@@ -40,5 +40,47 @@
       "Your wants ($1000) are over the recommended 30% ($750.00). Try cutting back on non-essentials.",
       "You're saving less than 20% of your income. Consider increasing your savings to at least $500.00."
     ]
+  },
+  {
+    "income": 250.0,
+    "allocation": {
+      "needs": 175.0,
+      "wants": 10.0,
+      "savings": 20.0
+    },
+    "goals": "house",
+    "suggestions": [
+      "Your spending on needs ($175.0) exceeds the recommended 50% ($125.00). Consider reducing fixed expenses.",
+      "Great control on discretionary spending!",
+      "You're saving less than 20% of your income. Consider increasing your savings to at least $50.00."
+    ]
+  },
+  {
+    "income": 250.0,
+    "allocation": {
+      "needs": 175.0,
+      "wants": 10.0,
+      "savings": 400.0
+    },
+    "goals": "house",
+    "suggestions": [
+      "Your spending on needs ($175.0) exceeds the recommended 50% ($125.00). Consider reducing fixed expenses.",
+      "Great control on discretionary spending!",
+      "Solid savings plan! You're meeting or exceeding the 20% rule."
+    ]
+  },
+  {
+    "income": 250.0,
+    "allocation": {
+      "needs": 175.0,
+      "wants": 10.0,
+      "savings": 400.0
+    },
+    "goals": "house",
+    "suggestions": [
+      "Your spending on needs ($175.0) exceeds the recommended 50% ($125.00). Consider reducing fixed expenses.",
+      "Great control on discretionary spending!",
+      "Solid savings plan! You're meeting or exceeding the 20% rule."
+    ]
   }
 ]
