@@ -19,14 +19,19 @@ externalPort = 3000
 localPort = 5000
 externalPort = 80
 
+[[ports]]
+localPort = 33735
+externalPort = 3001
+
 [agent]
 expertMode = true
 
 [nix]
+channel = "stable-25_05"
 
 [deployment]
 deploymentTarget = "autoscale"
-run = ["python3", "main.py"]
+run = ["sh", "-c", "gunicorn --bind 0.0.0.0:${PORT:-80} main:app"]
 
 [workflows]
 runButton = "Project"
