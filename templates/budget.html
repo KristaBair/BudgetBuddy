@@ -4,84 +4,473 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Create Your Budget | Budget Buddy</title>
-  <link rel="stylesheet" href="/static/style.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --money-green: #4caf50;
+      --dark-green: #2e7d32;
+      --light-green: #81c784;
+      --soft-gray: #f5f7fa;
+      --text-dark: #2c3e50;
+      --text-light: #7f8c8d;
+      --white: #ffffff;
+      --shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      --gradient: linear-gradient(135deg, var(--money-green), var(--light-green));
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--soft-gray);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    .nav {
+      background: var(--white);
+      padding: 1rem 2rem;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--money-green);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--money-green);
+    }
+
+    .page-header {
+      background: var(--gradient);
+      color: white;
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+
+    .page-header h1 {
+      margin: 0 0 0.5rem 0;
+      font-size: 2rem;
+    }
+
+    .page-header p {
+      margin: 0;
+      opacity: 0.9;
+    }
+
+    .main-container {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 2rem;
+    }
+
+    .card h2 {
+      color: var(--dark-green);
+      margin-top: 0;
+      margin-bottom: 1.5rem;
+      font-size: 1.3rem;
+    }
+
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.4rem;
+      color: var(--text-dark);
+    }
+
+    .label-hint {
+      font-weight: normal;
+      color: var(--text-light);
+      font-size: 0.9rem;
+    }
+
+    input[type="number"], textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: border-color 0.3s ease;
+      background: var(--soft-gray);
+      margin-bottom: 1.2rem;
+    }
+
+    input[type="number"]:focus, textarea:focus {
+      outline: none;
+      border-color: var(--money-green);
+      background: white;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .suggested-amounts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .suggested-box {
+      background: var(--soft-gray);
+      border-radius: 10px;
+      padding: 1rem;
+      text-align: center;
+      border-left: 4px solid var(--money-green);
+    }
+
+    .suggested-box .pct {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: var(--money-green);
+    }
+
+    .suggested-box .label {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      margin: 0.2rem 0;
+    }
+
+    .suggested-box .amount {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 1rem;
+      background: var(--gradient);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.3s ease, transform 0.2s ease;
+    }
+
+    .btn-submit:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .result-card {
+      display: none;
+      background: white;
+      border-radius: 15px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 2rem;
+    }
+
+    .result-card.show { display: block; }
+
+    .result-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .result-header i {
+      font-size: 1.8rem;
+      color: var(--money-green);
+    }
+
+    .result-header h2 {
+      margin: 0;
+      color: var(--dark-green);
+    }
+
+    .allocation-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .alloc-box {
+      text-align: center;
+      padding: 1.2rem;
+      border-radius: 12px;
+    }
+
+    .alloc-box.needs { background: #e8f5e9; }
+    .alloc-box.wants { background: #fff3e0; }
+    .alloc-box.savings { background: #e3f2fd; }
+
+    .alloc-box .alloc-label {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .alloc-box .alloc-amount {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--text-dark);
+      margin: 0.3rem 0;
+    }
+
+    .suggestions-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .suggestions-list li {
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+      background: var(--soft-gray);
+      border-left: 4px solid var(--money-green);
+      font-size: 0.95rem;
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.75rem 1.5rem;
+      background: transparent;
+      border: 2px solid var(--money-green);
+      color: var(--money-green);
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--money-green);
+      color: white;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-light);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      .suggested-amounts, .allocation-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
 </head>
 <body>
 
-  <header>
-    Budget Setup
-  </header>
+  <nav class="nav">
+    <div class="nav-container">
+      <a href="/" class="logo"><i class="fas fa-piggy-bank"></i> Budget Buddy</a>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/budget" class="active">Create Budget</a></li>
+        <li><a href="/dashboard">Dashboard</a></li>
+      </ul>
+    </div>
+  </nav>
 
-  <main>
-    <h1>Create Your Budget</h1>
-    <form id="budgetForm">
-      <label for="income">Monthly Income ($):</label>
-      <input type="number" id="income" name="income" step="0.01" required>
-
-      <label for="needs">Needs (suggested 50%):</label>
-      <input type="number" id="needs" name="needs" step="0.01" required>
-
-      <label for="wants">Wants (suggested 30%):</label>
-      <input type="number" id="wants" name="wants" step="0.01" required>
-
-      <label for="savings">Savings (suggested 20%):</label>
-      <input type="number" id="savings" name="savings" step="0.01" required>
-
-      <label for="goals">Savings Goal (optional):</label>
-      <textarea id="goals" name="goals" placeholder="e.g. Emergency fund: $6000 by Dec 2025"></textarea>
-
-      <button type="submit">Submit Budget</button>
-    </form>
-
-    <div id="result" style="margin-top: 2rem;"></div>
-  </main>
-
-  <div class="footer">
-    &copy; 2025 Budget Buddy. Smart planning starts here.
+  <div class="page-header">
+    <h1><i class="fas fa-calculator"></i> Create Your Budget</h1>
+    <p>Enter your income and spending — we'll check it against the 50/30/20 rule</p>
   </div>
 
-  <script>
-    document.getElementById('budgetForm').addEventListener('submit', async function(e) {
-      e.preventDefault();
-      const form = e.target;
+  <div class="main-container">
 
-      const data = {
-        income: form.income.value,
-        needs: form.needs.value,
-        wants: form.wants.value,
-        savings: form.savings.value,
-        goals: form.goals.value
-      };
+    <div class="card">
+      <h2><i class="fas fa-dollar-sign"></i> Your Monthly Income</h2>
+      <label for="income">Take-home pay after taxes <span class="label-hint">(what actually hits your bank)</span></label>
+      <input type="number" id="income" name="income" placeholder="e.g. 3000" min="0" step="0.01">
+
+      <div id="suggested-section" style="display:none;">
+        <p style="font-weight:600; color: var(--text-dark); margin-bottom: 0.75rem;">Recommended 50/30/20 breakdown:</p>
+        <div class="suggested-amounts">
+          <div class="suggested-box">
+            <div class="pct">50%</div>
+            <div class="label">Needs</div>
+            <div class="amount" id="sug-needs">$0</div>
+          </div>
+          <div class="suggested-box">
+            <div class="pct">30%</div>
+            <div class="label">Wants</div>
+            <div class="amount" id="sug-wants">$0</div>
+          </div>
+          <div class="suggested-box">
+            <div class="pct">20%</div>
+            <div class="label">Savings</div>
+            <div class="amount" id="sug-savings">$0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><i class="fas fa-list"></i> Your Actual Spending</h2>
+
+      <label for="needs">Needs <span class="label-hint">— rent, groceries, utilities, bills</span></label>
+      <input type="number" id="needs" name="needs" placeholder="e.g. 1500" min="0" step="0.01">
+
+      <label for="wants">Wants <span class="label-hint">— dining out, entertainment, subscriptions</span></label>
+      <input type="number" id="wants" name="wants" placeholder="e.g. 900" min="0" step="0.01">
+
+      <label for="savings">Savings <span class="label-hint">— emergency fund, retirement, extra debt payments</span></label>
+      <input type="number" id="savings" name="savings" placeholder="e.g. 600" min="0" step="0.01">
+
+      <label for="goals">Financial Goal <span class="label-hint">— optional</span></label>
+      <textarea id="goals" name="goals" placeholder="e.g. Build a $6,000 emergency fund by December 2025"></textarea>
+
+      <button class="btn-submit" id="submitBtn" onclick="submitBudget()">
+        <i class="fas fa-check-circle"></i> Analyse My Budget
+      </button>
+    </div>
+
+    <div class="result-card" id="resultCard">
+      <div class="result-header">
+        <i class="fas fa-chart-pie"></i>
+        <h2>Your Budget Results</h2>
+      </div>
+
+      <p style="color: var(--text-light); margin-bottom: 1rem;">Monthly income: <strong id="res-income"></strong></p>
+
+      <div class="allocation-grid">
+        <div class="alloc-box needs">
+          <div class="alloc-label">Needs</div>
+          <div class="alloc-amount" id="res-needs"></div>
+        </div>
+        <div class="alloc-box wants">
+          <div class="alloc-label">Wants</div>
+          <div class="alloc-amount" id="res-wants"></div>
+        </div>
+        <div class="alloc-box savings">
+          <div class="alloc-label">Savings</div>
+          <div class="alloc-amount" id="res-savings"></div>
+        </div>
+      </div>
+
+      <h3 style="color: var(--dark-green);"><i class="fas fa-brain"></i> AI Suggestions</h3>
+      <ul class="suggestions-list" id="res-suggestions"></ul>
+
+      <div id="res-goal"></div>
+
+      <a href="/dashboard" class="btn-secondary">
+        <i class="fas fa-list"></i> View All Saved Budgets
+      </a>
+    </div>
+
+  </div>
+
+  <div class="footer">&copy; 2025 Budget Buddy. Smart planning starts here.</div>
+
+  <script>
+    const incomeInput = document.getElementById('income');
+
+    incomeInput.addEventListener('input', function () {
+      const income = parseFloat(this.value);
+      const section = document.getElementById('suggested-section');
+      if (income > 0) {
+        document.getElementById('sug-needs').textContent = '$' + (income * 0.5).toFixed(2);
+        document.getElementById('sug-wants').textContent = '$' + (income * 0.3).toFixed(2);
+        document.getElementById('sug-savings').textContent = '$' + (income * 0.2).toFixed(2);
+        section.style.display = 'block';
+      } else {
+        section.style.display = 'none';
+      }
+    });
+
+    async function submitBudget() {
+      const income = document.getElementById('income').value;
+      const needs = document.getElementById('needs').value;
+      const wants = document.getElementById('wants').value;
+      const savings = document.getElementById('savings').value;
+      const goals = document.getElementById('goals').value;
+
+      if (!income || !needs || !wants || !savings) {
+        alert('Please fill in your income and all spending categories.');
+        return;
+      }
+
+      const btn = document.getElementById('submitBtn');
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analysing...';
+      btn.disabled = true;
 
       const response = await fetch('/budget', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded'
-        },
-        body: new URLSearchParams(data)
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ income, needs, wants, savings, goals })
       });
 
-      const resultDiv = document.getElementById('result');
+      btn.innerHTML = '<i class="fas fa-check-circle"></i> Analyse My Budget';
+      btn.disabled = false;
+
+      const resultCard = document.getElementById('resultCard');
 
       if (response.ok) {
         const json = await response.json();
-        const { income, allocation, goals, suggestions } = json.data;
-        resultDiv.innerHTML = `
-          <h2>✅ Budget Submitted!</h2>
-          <p><strong>Income:</strong> $${income}</p>
-          <ul>
-            <li><strong>Needs:</strong> $${allocation.needs}</li>
-            <li><strong>Wants:</strong> $${allocation.wants}</li>
-            <li><strong>Savings:</strong> $${allocation.savings}</li>
-          </ul>
-          ${goals ? `<p><strong>Goal:</strong> ${goals}</p>` : ''}
-          <h3>AI Suggestions:</h3>
-          <ul>${suggestions.map(s => `<li>${s}</li>`).join('')}</ul>
-        `;
+        const { income: inc, allocation, goals: g, suggestions } = json.data;
+
+        document.getElementById('res-income').textContent = '$' + inc.toFixed(2);
+        document.getElementById('res-needs').textContent = '$' + allocation.needs.toFixed(2);
+        document.getElementById('res-wants').textContent = '$' + allocation.wants.toFixed(2);
+        document.getElementById('res-savings').textContent = '$' + allocation.savings.toFixed(2);
+
+        const sugList = document.getElementById('res-suggestions');
+        sugList.innerHTML = suggestions.map(s => `<li>${s}</li>`).join('');
+
+        const goalDiv = document.getElementById('res-goal');
+        goalDiv.innerHTML = g ? `<p style="margin-top:1rem;"><strong><i class="fas fa-bullseye"></i> Goal:</strong> ${g}</p>` : '';
+
+        resultCard.classList.add('show');
+        resultCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } else {
-        resultDiv.innerHTML = `<p style="color:red;">❌ Something went wrong. Please check your input.</p>`;
+        alert('Something went wrong. Please check your input and try again.');
       }
-    });
+    }
   </script>
 
 </body>
